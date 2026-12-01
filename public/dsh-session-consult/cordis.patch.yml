@@ -1,0 +1,7 @@
+- insert:
+    - id: session-consult
+      name: '@spokatom/dsh-session-consult'
+      config:
+        access: workspace
+
+
