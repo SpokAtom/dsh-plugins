@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "Session consult",
+    "description": "Inter-session synchronous ask/answer: a session consults another session and receives its final reply as a tool result, without impersonating the user. Targets are addressed by session id, title, or workspace, gated by an access mode.",
+    "detail": "docs/DETAIL.md"
+  },
+  "tools": {
+    "consult_ask": "Consult another session and wait for its structured answer",
+    "consult_answer": "Submit the structured answer to an in-flight consultation",
+    "consult_open": "Open a persistent multi-turn consult channel with one target session",
+    "consult_close": "Close a consult channel",
+    "consult_note": "Leave a note for a session that consulted you",
+    "consult_status": "Show recent consultations, open channels, and waiting notes"
+  }
+}

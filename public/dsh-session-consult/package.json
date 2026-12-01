@@ -1,0 +1,58 @@
+{
+  "name": "@spokatom/dsh-session-consult",
+  "version": "0.6.0",
+  "description": "Inter-session synchronous ask/answer: a session consults another session and receives its final reply as a tool result, without impersonating the user.",
+  "license": "Apache-2.0",
+  "author": "SpokAtom",
+  "type": "module",
+  "keywords": [
+    "dsh",
+    "deepseek",
+    "harness",
+    "session",
+    "consult",
+    "handoff",
+    "agent",
+    "relay"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Spokatom/dsh-plugins.git",
+    "directory": "public/dsh-session-consult"
+  },
+  "homepage": "https://github.com/Spokatom/dsh-plugins/tree/main/public/dsh-session-consult#readme",
+  "bugs": {
+    "url": "https://github.com/Spokatom/dsh-plugins/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib/*.js",
+    "scripts/*.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node scripts/check-schemas.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
+
+
