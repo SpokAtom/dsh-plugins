@@ -1,0 +1,83 @@
+{
+  "name": "dsh-status-lamp",
+  "version": "1.2.2",
+  "description": "Session-row status lamp for DeepSeek Harness: blue idle, hollow parked (manual or 5 days quiet), solid archived.",
+  "license": "Apache-2.0",
+  "author": "SpokAtom",
+  "type": "module",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh",
+    "deepseek",
+    "harness",
+    "plugin",
+    "status",
+    "light",
+    "lamp",
+    "dot",
+    "indicator",
+    "signal",
+    "badge",
+    "marker",
+    "idle",
+    "suspended",
+    "archived",
+    "sidebar",
+    "session",
+    "row",
+    "ui",
+    "状态灯",
+    "指示灯",
+    "挂起"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SpokAtom/dsh-plugins.git",
+    "directory": "public/dsh-status-lamp"
+  },
+  "homepage": "https://github.com/SpokAtom/dsh-plugins/tree/main/public/dsh-status-lamp#readme",
+  "bugs": {
+    "url": "https://github.com/SpokAtom/dsh-plugins/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.1"
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs && node test/integration.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/icon.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "DESIGN.md",
+    "CHANGELOG.md",
+    "docs/",
+    "assets/icon.png",
+    "screenshots.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-context-menu"
+      ]
+    }
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}
