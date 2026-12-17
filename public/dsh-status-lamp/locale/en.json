@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Status light",
+    "description": "Sidebar session-row status light (status indicator): blue idle, hollow grey on hold (manual or after 5 quiet days, released when it runs), solid grey archived. Filter sessions has three checkboxes — Active, On hold and Archived — showing each group only when checked. Native pending/running/unread lamps stay as-is."
+  }
+}

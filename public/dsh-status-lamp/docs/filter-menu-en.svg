@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="282" viewBox="0 0 680 282" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#000" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect x="10" y="10" width="660" height="262" rx="14" fill="#fbfbfd" stroke="#dfe3ea" filter="url(#sh)"/>
+  <text x="36" y="44" font-size="14" fill="#6b7280">Filter sessions</text>
+  <rect x="18" y="64" width="644" height="46" rx="9" fill="#eef2ff"/><circle cx="41.4" cy="87.4" r="3.1" fill="#2f6feb"/><circle cx="50.4" cy="82.6" r="2.9" fill="#d99a2b"/><circle cx="50.4" cy="92.2" r="2.9" fill="#22a06b"/>
+  <text x="76" y="93" font-size="17" fill="#1f2328">Active</text>
+  <path d="M620 87 L624.5 91.5 L632.5 82" fill="none" stroke="#2f6feb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46" cy="141" r="7.5" fill="none" stroke="#4a5568" stroke-width="2"/>
+  <text x="76" y="147" font-size="17" fill="#1f2328">On hold</text>
+  
+  <circle cx="46" cy="195" r="8.5" fill="#4a5568"/>
+  <text x="76" y="201" font-size="17" fill="#1f2328">Archived</text>
+  
+  <text x="36" y="248" font-size="12.5" fill="#6b7280">each checked group is shown; Active = everything that is neither on hold nor archived</text>
+</svg>
