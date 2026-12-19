@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="76" viewBox="0 0 660 76" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <circle cx="34" cy="38" r="10" fill="#2f6feb"/>
+  <text x="58" y="44" font-size="16" fill="#1f2328">空闲</text>
+  <circle cx="206" cy="38" r="10" fill="none" stroke="#a3a3a3" stroke-width="3.5"/>
+  <text x="230" y="44" font-size="16" fill="#1f2328">已挂起</text>
+  <circle cx="392" cy="38" r="10" fill="#a3a3a3"/>
+  <text x="416" y="44" font-size="16" fill="#1f2328">已归档</text>
+</svg>
