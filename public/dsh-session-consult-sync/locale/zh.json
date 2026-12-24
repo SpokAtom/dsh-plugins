@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "会话间咨询",
+    "description": "会话间同步问答原语：一个会话向另一个会话发起咨询并阻塞等待对方的最终回答（以工具结果返回），不冒充用户发言。目标可按会话 id、标题或工作区寻址，访问模式可配置。",
+    "detail": "docs/DETAIL.md"
+  },
+  "tools": {
+    "consult_ask": "向另一个会话发起咨询并等待其结构化回答",
+    "consult_answer": "向在途咨询提交结构化回答",
+    "consult_open": "与一个目标会话建立持久多轮咨询通道",
+    "consult_close": "关闭咨询通道",
+    "consult_note": "给咨询过你的会话留言",
+    "consult_status": "查看最近咨询、在途通道与待收便条"
+  }
+}

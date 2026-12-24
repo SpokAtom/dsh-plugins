@@ -1,0 +1,73 @@
+{
+  "name": "@spokatom/dsh-better-reload",
+  "version": "1.0.4",
+  "type": "module",
+  "description": "Refresh and Restart buttons for DSH / DeskMate desktop: Refresh hot-reloads changed plugins and rebuilds the page; Restart closes and reopens the app. Two icons sit beside the sidebar mark.",
+  "license": "Apache-2.0",
+  "author": "SpokAtom",
+  "icon": "./assets/icon.svg",
+  "os": [
+    "win32"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deskmate",
+    "reload",
+    "refresh",
+    "restart",
+    "hot-reload",
+    "desktop",
+    "sidebar"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SpokAtom/dsh-plugins.git",
+    "directory": "public/dsh-better-reload"
+  },
+  "homepage": "https://github.com/SpokAtom/dsh-plugins/tree/main/public/dsh-better-reload#readme",
+  "bugs": {
+    "url": "https://github.com/SpokAtom/dsh-plugins/issues"
+  },
+  "engines": {
+    "dsh": "0.2.2-rc.5 || >=0.3.0-rc.2 <0.4.0-0"
+  },
+  "scripts": {
+    "test": "node test/host-smoke.mjs && node test/client-smoke.mjs && node test/web-gate.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "assets",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "CREDITS.md",
+    "NOTICE.md",
+    "docs",
+    "screenshots.json",
+    "test"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
