@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Refresh & Restart",
+    "description": "Two icons beside the DSH mark in the sidebar: refresh (hot-reload plugins and rebuild the page) and restart (close and reopen the app)."
+  }
+}
