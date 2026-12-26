@@ -1,0 +1,4 @@
+# dsh-think-out bundle patch
+- insert:
+    - id: think-out
+      name: '@spokatom/dsh-think-out'

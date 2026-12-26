@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="dsh-think-out">
+  <defs>
+    <linearGradient id="think-out-head" gradientUnits="userSpaceOnUse" x1="6" y1="6.5" x2="30" y2="13.9">
+      <stop stop-color="#2cc8c0"/>
+      <stop offset="1" stop-color="#4b8df6"/>
+    </linearGradient>
+    <linearGradient id="think-out-arrow" gradientUnits="userSpaceOnUse" x1="10.3" y1="9.2" x2="14" y2="11.5">
+      <stop stop-color="#ffe066"/>
+      <stop offset="1" stop-color="#ff9a2e"/>
+    </linearGradient>
+    <linearGradient id="think-out-rail" gradientUnits="userSpaceOnUse" x1="8.3" y1="17.4" x2="8.3" y2="28.3">
+      <stop stop-color="#2cc8c0"/>
+      <stop offset="1" stop-color="#4b8df6"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6.5" width="24" height="7.4" rx="3.7" fill="url(#think-out-head)"/>
+  <path d="M10.3 9.4 12.15 11.2 14 9.4" stroke="url(#think-out-arrow)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="7.55" y="17.4" width="1.4" height="10.9" rx=".7" fill="url(#think-out-rail)"/>
+  <rect x="12" y="17.4" width="16.2" height="1.9" rx=".95" fill="#4b8df6"/>
+  <rect x="12" y="21.9" width="10.8" height="1.9" rx=".95" fill="#4b8df6" opacity=".75"/>
+  <rect x="12" y="26.4" width="13.8" height="1.9" rx=".95" fill="#4b8df6" opacity=".55"/>
+</svg>
