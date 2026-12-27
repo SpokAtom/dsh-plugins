@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Thinking Process Expansion",
+    "description": "Auto-expands the native thinking block while it streams and folds it back when done; clicking, hovering or focusing it keeps it open. Always on, no toggle button, no inner scrollbar.",
+    "detail": "docs/DETAIL.md"
+  }
+}

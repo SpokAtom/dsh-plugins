@@ -1,0 +1,59 @@
+{
+  "name": "dsh-session-consult-sync",
+  "version": "0.6.1",
+  "description": "Inter-session synchronous ask/answer: a session consults another session and receives its final reply as a tool result, without impersonating the user.",
+  "license": "Apache-2.0",
+  "author": "SpokAtom",
+  "type": "module",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "deepseek",
+    "harness",
+    "session",
+    "consult",
+    "handoff",
+    "agent",
+    "relay"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SpokAtom/dsh-plugins.git",
+    "directory": "public/dsh-session-consult-sync"
+  },
+  "homepage": "https://github.com/SpokAtom/dsh-plugins/tree/main/public/dsh-session-consult-sync#readme",
+  "bugs": {
+    "url": "https://github.com/SpokAtom/dsh-plugins/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib/*.js",
+    "scripts/*.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "screenshots.json",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node scripts/check-schemas.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

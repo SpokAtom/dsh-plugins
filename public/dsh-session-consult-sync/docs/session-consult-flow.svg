@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="60" y="210" width="240" height="120" rx="16" fill="#eef4ff" stroke="#1f6feb" stroke-width="3"/>
+  <text x="180" y="262" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="26" fill="#1f2937">Session A</text>
+  <text x="180" y="298" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" fill="#6b7280">requester</text>
+
+  <rect x="660" y="210" width="240" height="120" rx="16" fill="#eef4ff" stroke="#1f6feb" stroke-width="3"/>
+  <text x="780" y="262" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="26" fill="#1f2937">Session B</text>
+  <text x="780" y="298" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" fill="#6b7280">target session</text>
+
+  <rect x="360" y="200" width="240" height="60" rx="10" fill="#f9fafb" stroke="#9ca3af" stroke-width="2"/>
+  <text x="480" y="238" text-anchor="middle" font-family="Consolas, monospace" font-size="22" fill="#374151">relay message</text>
+
+  <rect x="360" y="290" width="240" height="60" rx="10" fill="#f9fafb" stroke="#9ca3af" stroke-width="2"/>
+  <text x="480" y="328" text-anchor="middle" font-family="Consolas, monospace" font-size="22" fill="#374151">turn/end reply</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#1f6feb"/>
+    </marker>
+  </defs>
+  <path d="M300 250 L352 230" stroke="#1f6feb" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M600 230 L652 250" stroke="#1f6feb" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M652 320 L600 320" stroke="#1f6feb" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M360 320 L308 320" stroke="#1f6feb" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+
+  <text x="480" y="150" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="30" fill="#111827">consult_ask: event-driven, no deadline</text>
+  <text x="480" y="420" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="20" fill="#6b7280">answer returns as the tool result with final / partial quality</text>
+  <text x="480" y="452" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="20" fill="#6b7280">gated by access mode (workspace | any)</text>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Status light",
+    "description": "Sidebar session-row status light: blue idle, hollow grey on hold (manual or after 5 quiet days, released when it runs), solid grey archived. The Filter mode preference on the plugin detail page offers Multi-select mode (Active by default) or Combination mode (Active only, Include hold, All, On hold only, Archived only). Active folders only sits in its own Filter workspaces section. Native pending/running/unread lamps stay as-is."
+  }
+}

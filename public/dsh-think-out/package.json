@@ -1,0 +1,66 @@
+{
+  "name": "@spokatom/dsh-think-out",
+  "version": "0.1.1",
+  "type": "module",
+  "description": "Auto-expand the native DeepSeek Harness thinking block while it streams and fold it back when done; always on, no toggle button.",
+  "license": "MIT",
+  "author": "SpokAtom",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "thinking",
+    "reasoning",
+    "auto-expand",
+    "streaming",
+    "ui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SpokAtom/dsh-plugins.git",
+    "directory": "public/dsh-think-out"
+  },
+  "homepage": "https://github.com/SpokAtom/dsh-plugins/tree/main/public/dsh-think-out#readme",
+  "bugs": {
+    "url": "https://github.com/SpokAtom/dsh-plugins/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.1 <0.4.0-0"
+  },
+  "scripts": {
+    "test": "node tests/smoke.test.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./icon": "./assets/icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "assets",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "CREDITS.md",
+    "screenshots.json",
+    "docs",
+    "scripts",
+    "tests"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  }
+}
