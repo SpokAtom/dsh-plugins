@@ -1,0 +1,4 @@
+# dsh-better-reload bundle patch
+- insert:
+    - id: better-reload
+      name: '@spokatom/dsh-better-reload'
