@@ -1,7 +1,7 @@
 {
   "name": "dsh-session-consult-sync",
-  "version": "0.6.1",
-  "description": "Inter-session synchronous ask/answer: a session consults another session and receives its final reply as a tool result, without impersonating the user.",
+  "version": "0.7.0",
+  "description": "Consult another session or hand off a task for verification. Tools load on demand.",
   "license": "Apache-2.0",
   "author": "SpokAtom",
   "type": "module",
@@ -49,7 +49,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "check": "node scripts/check-schemas.mjs"
+    "check": "node scripts/check-schemas.mjs && node --test"
   },
   "dsh": {
     "bundle": {

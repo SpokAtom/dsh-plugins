@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+
+Load tools on demand by default. Incoming consultations and handoffs expose role-specific tools automatically. Set `toolLoading` to `eager` for the original inventory or `passive` to receive work without a start or load tool.
+
 ## 0.6.1 — 2026-12-02
 
 The npm package is now `dsh-session-consult-sync`. Existing profiles can uninstall `@spokatom/dsh-session-consult` and install the new package. The bundle still registers the `session-consult` row.

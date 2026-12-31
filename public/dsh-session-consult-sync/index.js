@@ -19,7 +19,7 @@ import path from 'node:path'
 import { buildAskMessage, contentToText } from './lib/core.js'
 import { ConsultStore } from './lib/ledger.js'
 import { installHandoff, handoffSummary } from './lib/handoff.js'
-import { objectSchema } from './lib/schema.js'
+import { createSessionTools } from './lib/tool-loading.js'
 import {
   ANSWER_TOOL,
   CONTRACT_BLOCK,
@@ -53,7 +53,12 @@ function defaultLedgerPath() {
 
 function resolveConfig(config) {
   const c = config ?? {}
+  const toolLoading = c.toolLoading ?? 'on-demand'
+  if (!['on-demand', 'eager', 'passive'].includes(toolLoading)) {
+    throw new Error('session-consult: toolLoading must be on-demand, eager or passive')
+  }
   return {
+    toolLoading,
     access: c.access === 'allowlist' || c.access === 'all' ? c.access : 'workspace',
     allowlist: Array.isArray(c.allowlist) ? c.allowlist : [],
     strictContract: c.strictContract !== false,
@@ -91,11 +96,15 @@ async function titleOf(ctx, sessionIds) {
 
 export function apply(ctx, config) {
   const resolved = resolveConfig(config)
+  if (resolved.toolLoading !== 'eager' && typeof ctx.tools.include !== 'function') {
+    throw new Error('session-consult: scoped tools require tools.include(). Upgrade the host or set toolLoading to eager.')
+  }
   const store = new ConsultStore(resolved.ledgerPath)
   /** threadId -> settled payload, retained briefly for consult_wait. */
   const settled = new Map()
   /** threadIds with a consume intent: their inbox push is skipped. */
   const consumed = new Set()
+  const { register, mount, endTurn } = createSessionTools(ctx, resolved.toolLoading, store, settled, JSON_OUT)
 
   let handoffDispose = () => {}
   const eventOffs = []
@@ -338,10 +347,6 @@ export function apply(ctx, config) {
     }
   }
 
-  /** Every tool registers through here so parameters are always a wire-valid JSON Schema. */
-  const register = (definition) =>
-    ctx.tools.register({ ...definition, parameters: objectSchema(definition.parameters, definition.name) })
-
   const settlePending = async (p, outcome) => {
     if (p.settledAt) return
     p.settledAt = new Date().toISOString()
@@ -491,6 +496,7 @@ export function apply(ctx, config) {
   // ---- event-driven settlement ----------------------------------------------
   const handleSessionEvent = (session, event) => {
     try {
+      if (event?.type === 'turn/end') endTurn(session)
       const sid = session?.header?.id ?? session?.id
       if (!sid) return
       const p = store.pendingForTarget(sid)
@@ -619,7 +625,6 @@ export function apply(ctx, config) {
       store.upsertHandoff(h)
     }
   }
-  void recover().catch(() => {})
 
   // ---- tools ---------------------------------------------------------------
   const addressArgs = {
@@ -726,7 +731,7 @@ export function apply(ctx, config) {
           channel_id: channel?.channelId ?? null,
           status: 'delivered',
           usage:
-            'The answer will be pushed into your inbox as a session-consult message when it arrives (no timeout). Poll consult_status, or consult_wait (≤60s) to consume it early.',
+            'The answer will arrive in your inbox. End this turn and wait for the reply without polling. Use consult_wait only for a requested synchronous wait (up to 60 seconds).',
         })
       } catch (e) {
         return errorResult('CONSULT_FAILED', String(e?.message ?? e))
@@ -1016,6 +1021,7 @@ export function apply(ctx, config) {
   })
 
   handoffDispose = installHandoff({
+    register,
     store,
     j,
     errorResult,
@@ -1029,5 +1035,12 @@ export function apply(ctx, config) {
     config: resolved,
   })
 
+  try {
+    mount()
+  } catch (error) {
+    dispose()
+    throw error
+  }
+  void recover().catch((error) => ctx.logger?.warn?.(`session-consult recovery failed: ${error.message}`))
   return dispose
 }

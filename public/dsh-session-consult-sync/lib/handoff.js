@@ -15,7 +15,6 @@
  * Tools (4): handoff_start, handoff_reply, handoff_verify, handoff_status.
  */
 
-import { objectSchema } from './schema.js'
 
 export const HANDOFF_TOOLS = ['handoff_start', 'handoff_reply', 'handoff_verify', 'handoff_status']
 
@@ -138,10 +137,10 @@ export function handoffSummary(h, sessionId) {
 
 /**
  * Install the handoff business mode.
- * deps: { store, j, errorResult, JSON_OUT, callerIdentity, resolveTarget, push, titleOf, ctx, config, randomUUID }
+ * deps: { register, store, j, errorResult, JSON_OUT, callerIdentity, resolveTarget, push, titleOf, ctx, config, randomUUID }
  */
 export function installHandoff(deps) {
-  const { store, j, errorResult, JSON_OUT, callerIdentity, resolveTarget, push, ctx } = deps
+  const { register, store, j, errorResult, JSON_OUT, callerIdentity, resolveTarget, push, ctx } = deps
   const cfg = deps.config ?? {}
   const nudgeMs = typeof cfg.handoffNudgeMs === 'number' && cfg.handoffNudgeMs >= 5000 ? cfg.handoffNudgeMs : 1800000
   const maxNudges = typeof cfg.handoffMaxNudges === 'number' && cfg.handoffMaxNudges >= 0 ? cfg.handoffMaxNudges : 3
@@ -209,10 +208,6 @@ export function installHandoff(deps) {
     flushTimers.clear()
     pendingByRecipient.clear()
   }
-
-  /** Register with a compiled JSON Schema; see lib/schema.js for the wire contract. */
-  const register = (definition) =>
-    ctx.tools.register({ ...definition, parameters: objectSchema(definition.parameters, definition.name) })
 
   const resolveConfig = () => ({
     maxNegotiationRounds: 3,
@@ -313,7 +308,7 @@ export function installHandoff(deps) {
       'Hand a task off to another session with a lifecycle: it negotiates (bounded), accepts, executes, and delivers artifacts for your verification. Use this instead of consult_ask when the goal is task transfer with a definition of done.',
     parameters: {
       title: { type: 'string', required: true, description: 'Short task title.' },
-      goal: { type: 'string', required: true, description: 'What must be achieved, self-contained.' },
+      goal: { type: 'string', required: true, description: 'Preserve the original task, its inputs and constraints. Do not replace it with a predicted answer.' },
       deliverable: { type: 'string', required: true, description: 'What must be produced (files, report, code, etc.).' },
       acceptance: {
         type: 'array',
@@ -381,7 +376,15 @@ export function installHandoff(deps) {
         }
         store.upsertHandoff(h)
         const pushResult = await push(h.targetId, renderBrief(h), 'session-handoff')
-        return j({ ok: true, ...view(h), delivered: pushResult === 'pushed', push_result: pushResult })
+        return j({
+          ok: true,
+          ...view(h),
+          delivered: pushResult === 'pushed',
+          push_result: pushResult,
+          usage: pushResult === 'pushed'
+            ? 'The target was notified. End this turn and wait for delivery in your inbox. Do not poll or send a second request. Check the result against the original task before calling handoff_verify.'
+            : 'The handoff was recorded but delivery is unconfirmed. Check handoff_status before retrying.',
+        })
       } catch (e) {
         return errorResult('HANDOFF_FAILED', String(e?.message ?? e))
       }

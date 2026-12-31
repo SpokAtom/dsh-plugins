@@ -1,15 +1,22 @@
 {
   "meta": {
     "title": "会话间咨询",
-    "description": "会话间同步问答原语：一个会话向另一个会话发起咨询并阻塞等待对方的最终回答（以工具结果返回），不冒充用户发言。目标可按会话 id、标题或工作区寻址，访问模式可配置。",
+    "description": "在会话之间咨询、交接任务和验收结果。默认按需加载，也可全量加载或仅被动接收。",
     "detail": "docs/DETAIL.md"
   },
   "tools": {
-    "consult_ask": "向另一个会话发起咨询并等待其结构化回答",
+    "consult_ask": "向另一个会话发起咨询并取得回执",
     "consult_answer": "向在途咨询提交结构化回答",
     "consult_open": "与一个目标会话建立持久多轮咨询通道",
     "consult_close": "关闭咨询通道",
     "consult_note": "给咨询过你的会话留言",
-    "consult_status": "查看最近咨询、在途通道与待收便条"
+    "consult_status": "查看最近咨询、在途通道与待收便条",
+    "load_session_tools": "加载会话咨询、交接或状态工具",
+    "consult_wait": "短暂等待咨询回执",
+    "consult_cancel": "取消待处理的咨询",
+    "handoff_start": "发起任务交接",
+    "handoff_reply": "回应交接并交付任务",
+    "handoff_verify": "验收交付、要求修改或取消交接",
+    "handoff_status": "查看交接状态"
   }
 }

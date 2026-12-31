@@ -3,3 +3,4 @@
       name: 'dsh-session-consult-sync'
       config:
         access: workspace
+        toolLoading: on-demand

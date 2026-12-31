@@ -1,15 +1,22 @@
 {
   "meta": {
     "title": "Session consult",
-    "description": "Inter-session synchronous ask/answer: a session consults another session and receives its final reply as a tool result, without impersonating the user. Targets are addressed by session id, title, or workspace, gated by an access mode.",
+    "description": "Consult other sessions, hand off tasks and verify delivery. Load tools on demand, expose all tools or receive requests only.",
     "detail": "docs/DETAIL.md"
   },
   "tools": {
-    "consult_ask": "Consult another session and wait for its structured answer",
+    "consult_ask": "Ask another session and get a receipt",
     "consult_answer": "Submit the structured answer to an in-flight consultation",
     "consult_open": "Open a persistent multi-turn consult channel with one target session",
     "consult_close": "Close a consult channel",
     "consult_note": "Leave a note for a session that consulted you",
-    "consult_status": "Show recent consultations, open channels, and waiting notes"
+    "consult_status": "Show recent consultations, open channels, and waiting notes",
+    "load_session_tools": "Load consultation, handoff or status tools",
+    "consult_wait": "Wait briefly for an answer",
+    "consult_cancel": "Cancel a pending consultation",
+    "handoff_start": "Start a task handoff",
+    "handoff_reply": "Respond to a handoff and deliver work",
+    "handoff_verify": "Verify delivery, request changes or cancel",
+    "handoff_status": "Check handoff status"
   }
 }

@@ -1,18 +1,6 @@
 # Session consult (dsh-session-consult-sync)
 
-Let one agent session consult another session synchronously and get its final reply back as a tool result — without impersonating the user.
-
-A consult is delivered to the target as a typed relay message. The caller waits (event-driven, no deadline), and the answer comes back as the tool result with a quality marker (`final` / `partial`). Targets are addressed by session id, title, or workspace, gated by an access mode.
-
-## Tools
-
-| Tool | Purpose |
-|---|---|
-| `consult_ask` | Ask another session and wait for its structured answer |
-| `consult_answer` | Submit the structured answer to an in-flight consultation |
-| `consult_open` / `consult_close` | Persistent multi-turn consult channels |
-| `consult_note` | Leave a note for a session that consulted you |
-| `consult_status` | Recent consultations, open channels, waiting notes |
+Ask another session a question or assign it a task with explicit delivery and acceptance. A typed relay message identifies the sender. A consultation returns a receipt, then delivers the answer to the caller. A handoff requires the recipient to respond and the requester to verify the work.
 
 ## Install
 
@@ -20,28 +8,51 @@ A consult is delivered to the target as a typed relay message. The caller waits 
 dsh plugin --profile <name> add dsh-session-consult-sync
 ```
 
-If you have `@spokatom/dsh-session-consult` installed, uninstall it from this profile before installing `dsh-session-consult-sync`. The package rename requires a fresh installation.
+Uninstall the old `@spokatom/dsh-session-consult` package first if present. Then enable the bundle in **Plugins**.
 
-Then enable the bundle in **Plugins**. The bundle registers the `session-consult` row with `access: workspace`.
+## Tool loading
+
+By default, an idle session sees only `load_session_tools`. The agent chooses a mode before calling a business tool. Loading does not send a request, retrieve notes or start a task.
+
+| Mode | Tools for this turn |
+|---|---|
+| `consult` | `consult_ask` and `consult_open`. Previously consulted sessions can also use `consult_note` |
+| `handoff` | `handoff_start` for work requiring delivery and acceptance |
+| `status` | `consult_status` to check consultations and collect notes, and `handoff_status` to inspect handoffs |
+
+Modes accumulate within a turn. At turn end, temporary tools disappear. The ledger supplies tools for unfinished work by role, including after restart.
+
+- Recipients answer with `consult_answer`. Callers can wait briefly with `consult_wait`, cancel a pending request with `consult_cancel`, or close an open channel with `consult_close`.
+- Recipients use `handoff_reply` to accept, ask questions, reject, report progress or deliver. Requesters use `handoff_verify` to accept delivery, request changes or cancel. A revision request makes the reply tool available again.
 
 ## Configuration
 
-`access` gates addressing:
+Override the `session-consult` row in the profile's `cordis.patch.yml`. Preserve any existing access restrictions and other custom fields.
 
-- `workspace` — only sessions in the same workspace can be consulted (default);
-- `any` — any local session.
+```yaml
+- id: session-consult
+  config:
+    access: workspace
+    toolLoading: on-demand
+```
 
-## Behaviour
+| toolLoading | Behavior |
+|---|---|
+| `on-demand` | Default. Only the loader is visible when idle |
+| `eager` | Expose all 12 original tools. Use this on older hosts without `tools.include()` |
+| `passive` | No tools when idle. Handle incoming requests and existing obligations without offering new consultations or handoffs |
 
-- No deadline: a consult waits while the target is alive; `soft_deadline_minutes` only pushes a “still waiting” note.
-- Event-driven settlement: the call resolves on the target's `turn/end`, and fails fast when the target session is disposed or removed.
-- Crash recovery: the consult ledger is appended under the profile directory, so an interrupted consult can be resumed.
+The default `access: workspace` requires the same working directory. Set `access: allowlist` and supply an `allowlist` array of session IDs to restrict targets, or use `access: all` for any local session. Loading does not expand access.
+
+## Behavior
+
+- Consultations have no hard deadline. `soft_deadline_minutes` only triggers a reminder. A single `consult_wait` can wait up to 60 seconds without cancelling the request on timeout.
+- Use `session_id` or `session_title` for consultations and `target_session_id` or `target_session_title` for handoffs.
+- For programmatic tool calling, use newly loaded tools in the next program invocation.
 
 ## Verify
 
-```sh
-node scripts/check-schemas.mjs
-```
+Run `npm run check` from the source tree to check the tool schemas, session isolation and recovery.
 
 ## License
 

@@ -1,27 +1,24 @@
 # Session consult
 
-Consult another session synchronously and get its final reply back as a tool result.
+## Tool availability
+
+An idle agent sees only `load_session_tools` by default. Choose `consult` to ask another session a question or open a channel, `handoff` to assign work requiring verification, or `status` to inspect existing work. Only an explicit business call sends a message. Temporary selections expire at turn end. Outstanding requests and open channels remain available by role across turns and recover from the ledger.
+
+The profile row `session-consult` accepts `toolLoading: on-demand` (default), `eager` (all twelve original tools), or `passive` (incoming and outstanding work only). Scoped modes require a host supporting `tools.include()`.
 
 ## What it does
 
-- `consult_ask(question, [channel_id | session_id | session_title / workspace], [timeout_seconds])` —
-  delivers your question to the target session as a typed relay message (never
-  impersonating the user), waits for the target to finish, and returns its final
-  text reply together with a quality marker (`final` / `partial`).
-- `consult_open` / `consult_close` — persistent channels: open one channel per
-  target, then pass `channel_id` to `consult_ask` for multi-turn consultation
-  without re-addressing; each turn extracts only the target's new output.
-- `consult_note(text, [to_session_id])` — a consulted session leaves a note for
-  the requester; it is delivered with the requester's next `consult_ask` or
-  `consult_status` result.
-- `consult_status` — recent consultations, open channels, and notes waiting for you.
+- `consult_ask` returns a receipt. The target can submit a structured answer with `consult_answer`. The caller receives a relay when the answer arrives. Use `consult_wait` for a bounded wait or `consult_cancel` to abandon the consultation.
+- `consult_open` creates a persistent channel. Use `channel_id` with `consult_ask` until `consult_close`.
+- `consult_note` leaves a note for a requester. `consult_status` retrieves notes and lists recent consultations and open channels.
+- `handoff_start` delivers a brief. The recipient uses `handoff_reply` to accept and deliver. The requester checks the work with `handoff_verify`. Both parties can check `handoff_status`.
 
 ## Addressing
 
-Give `session_id` for an exact hit, or narrow by `session_title` (case-insensitive
+For handoffs use `target_session_id` or `target_session_title`. For consultations give `session_id` for an exact hit, or narrow by `session_title` (case-insensitive
 substring of the session title) and `workspace` (exact working directory). Ambiguous
 matches return candidate ids instead of guessing. A session cannot consult itself,
-and a target that is itself waiting inside a consult is refused to avoid deadlock.
+and a target with an outstanding incoming question cannot accept another until it settles.
 
 ## Access modes (plugin config)
 
@@ -39,18 +36,14 @@ confidence) with a quality marker:
 - `final-text`: the fallback line contract (ANSWER/DETAILS/EVIDENCE/ASSUMPTIONS/
   CONFIDENCE/ANSWER_END) parsed completely.
 - `accepted`: free text accepted with `contract_followed: false`.
-- `partial` / `none`: timeout, interruption, or no output.
+- `none` for an unavailable target or missing answer.
 
 When the reply misses the contract, the requester reprompts once, naming exactly
 what was missing (disable with `strictContract: false` in the plugin config).
 
-## Limits
+## Waiting
 
-- Every wait has a timeout (default 600 s, per-call override). The target is never
-  killed on timeout; a missing answer becomes a structured error result.
-- Answers longer than the cap (default 12000 characters) are truncated with an
-  explicit marker.
-- Consultations are serialized per target session.
+A single `consult_wait` is capped at 60 seconds. A timeout leaves the consultation pending. The optional `soft_deadline_minutes` sends a reminder without cancelling delivery.
 
 ## Tool schemas (wire contract)
 

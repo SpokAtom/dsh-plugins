@@ -1,18 +1,6 @@
-# 会话咨询（dsh-session-consult-sync）
+# 会话间咨询（dsh-session-consult-sync）
 
-让一个 Agent 会话同步咨询另一个会话，并把对方的最终回复作为工具结果拿回来——全程不冒充用户。
-
-问题以「转发消息」的形式投递给目标会话；调用方等待（事件驱动，没有超时判定），目标回合结束后把答案作为工具结果返回，并附带质量标记（`final` / `partial`）。目标可以用会话 id、标题或工作区来寻址，由访问模式控制。
-
-## 工具
-
-| 工具 | 作用 |
-|---|---|
-| `consult_ask` | 咨询另一个会话并等待结构化回答 |
-| `consult_answer` | 提交对进行中咨询的回答 |
-| `consult_open` / `consult_close` | 持久的多轮咨询通道 |
-| `consult_note` | 给咨询过你的会话留便条 |
-| `consult_status` | 查看最近的咨询、打开的通道与待取便条 |
+让一个会话向另一个会话提问，或把有交付和验收要求的任务交给对方。接收方通过带来源标记的消息收到请求。咨询返回回执，结构化答案随后送达。交接由接收方表态和交付，发起方负责验收。
 
 ## 安装
 
@@ -20,20 +8,51 @@
 dsh plugin --profile <名字> add dsh-session-consult-sync
 ```
 
-若当前 profile 已安装 `@spokatom/dsh-session-consult`，请先卸载旧包，再安装 `dsh-session-consult-sync`。更换包名需要重新安装。
+如果已安装旧包 `@spokatom/dsh-session-consult`，请先卸载旧包。安装后在「插件」页启用。
 
-然后在「插件」页启用。bundle 会注册 `session-consult` 行，默认 `access: workspace`。
+## 工具加载
+
+默认按需加载。在普通会话中，模型只看到 `load_session_tools`。用户可以直接说“问一下设计会话，图标用什么尺寸”或“交给测试会话复核清单，完成后由我方验收”。模型选择加载模式，加载本身不会发消息、读取便条或启动任务。
+
+| 模式 | 当前回合可用的工具 |
+|---|---|
+| `consult` | `consult_ask` 发起咨询、`consult_open` 建立持续通道。被咨询过的会话还可用 `consult_note` 留言 |
+| `handoff` | `handoff_start` 发起需要验收的任务交接 |
+| `status` | `consult_status` 查看咨询、通道并领取便条，`handoff_status` 查看交接记录 |
+
+当前回合可以加载多个模式。回合结束后，临时工具收起。未完成的工作根据台账自动提供相应工具，重启后仍按角色恢复。
+
+- 咨询接收方可用 `consult_answer` 回答。发起方可用 `consult_wait` 短暂等待，或用 `consult_cancel` 放弃未完成的咨询。已打开的通道可用 `consult_close` 关闭。
+- 交接接收方可用 `handoff_reply` 接受、澄清、拒绝、报告进度或交付。发起方用 `handoff_verify` 验收、要求修改或取消。交付后接收方等待验收，收到修改要求后可再次交付。
 
 ## 配置
 
-- `workspace`：只有同一工作区的会话可以互相咨询（默认）；
-- `any`：本机任意会话。
+在对应配置目录的 `cordis.patch.yml` 中覆盖 `session-consult` 配置项。保留已有的访问范围和其他自定义字段。
+
+```yaml
+- id: session-consult
+  config:
+    access: workspace
+    toolLoading: on-demand
+```
+
+| toolLoading | 行为 |
+|---|---|
+| `on-demand` | 默认。空闲时仅有加载入口 |
+| `eager` | 全量提供原有 12 个工具。旧宿主没有 `tools.include()` 时使用此项 |
+| `passive` | 仅被动接收。空闲时没有插件工具，处理收到的咨询、交接及已有未结事项，不提供新咨询或交接入口 |
+
+`access` 默认是 `workspace`，只允许向同一工作目录的会话发起请求。`allowlist` 使用同名数组指定允许的目标会话 ID。`all` 允许任意本机会话。加载策略不会扩大授权范围。
 
 ## 行为
 
-- 不设截止时间：目标还活着就一直等；`soft_deadline_minutes` 只提示「仍在等待」，不取消。
-- 事件驱动结算：目标 `turn/end` 时返回；目标被销毁或移除时立即失败。
-- 崩溃可恢复：咨询台账写在 profile 目录下，中断的咨询可恢复。
+- 咨询没有硬截止时间。`soft_deadline_minutes` 只提醒仍在等待。`consult_wait` 单次最多等待 60 秒，超时后咨询仍然有效。
+- 会话 ID 和标题使用不同字段。咨询使用 `session_id` 或 `session_title`，交接使用 `target_session_id` 或 `target_session_title`。
+- 在采用程序调用工具的模式中，加载后需在下一次程序调用中使用新工具。
+
+## 验证
+
+在源码目录中运行 `npm run check`，校验工具参数、会话隔离和恢复行为。
 
 ## 许可证
 
